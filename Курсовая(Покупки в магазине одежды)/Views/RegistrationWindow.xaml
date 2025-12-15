@@ -1,0 +1,401 @@
+﻿<Window x:Class="Курсовая_Покупки_в_магазине_одежды_.Views.RegistrationWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Регистрация" 
+        Height="800" 
+        Width="520"
+        WindowStartupLocation="CenterOwner"
+        ResizeMode="NoResize"
+        WindowStyle="None"
+        AllowsTransparency="True"
+        Background="Transparent"
+        Loaded="Window_Loaded"
+        MouseLeftButtonDown="Window_MouseLeftButtonDown">
+
+    <Window.Resources>
+        <SolidColorBrush x:Key="iOSBackground" Color="#F2F2F7"/>
+        <SolidColorBrush x:Key="iOSCardBackground" Color="#FFFFFF"/>
+        <SolidColorBrush x:Key="Burgundy" Color="#800020"/>
+        <SolidColorBrush x:Key="BurgundyLight" Color="#A52A52"/>
+        <SolidColorBrush x:Key="BurgundyDark" Color="#5B0013"/>
+        <SolidColorBrush x:Key="iOSGreen" Color="#34C759"/>
+        <SolidColorBrush x:Key="iOSRed" Color="#FF3B30"/>
+        <SolidColorBrush x:Key="iOSOrange" Color="#FF9500"/>
+        <SolidColorBrush x:Key="iOSPurple" Color="#AF52DE"/>
+        <SolidColorBrush x:Key="iOSGray1" Color="#8E8E93"/>
+        <SolidColorBrush x:Key="iOSGray2" Color="#C7C7CC"/>
+        <SolidColorBrush x:Key="iOSGray3" Color="#D1D1D6"/>
+        <SolidColorBrush x:Key="iOSGray4" Color="#E5E5EA"/>
+        <SolidColorBrush x:Key="iOSGray5" Color="#F2F2F7"/>
+        <SolidColorBrush x:Key="iOSTextPrimary" Color="#000000"/>
+        <SolidColorBrush x:Key="iOSTextSecondary" Color="#8E8E93"/>
+        <SolidColorBrush x:Key="iOSTextTertiary" Color="#C7C7CC"/>
+
+        <Style x:Key="iOSCardStyle" TargetType="Border">
+            <Setter Property="Background" Value="{StaticResource iOSCardBackground}"/>
+            <Setter Property="CornerRadius" Value="14"/>
+            <Setter Property="Padding" Value="20"/>
+            <Setter Property="Effect">
+                <Setter.Value>
+                    <DropShadowEffect ShadowDepth="0" BlurRadius="30" 
+                                    Opacity="0.15" Color="#000000"/>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="iOSButton" TargetType="Button">
+            <Setter Property="Background" Value="{StaticResource Burgundy}"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="FontSize" Value="17"/>
+            <Setter Property="FontWeight" Value="Semibold"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Height" Value="50"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="border" 
+                                Background="{TemplateBinding Background}" 
+                                CornerRadius="12"
+                                Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" 
+                                            VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="border" Property="Opacity" Value="0.8"/>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="border" Property="Opacity" Value="0.6"/>
+                            </Trigger>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter Property="Background" Value="{StaticResource iOSGray4}"/>
+                                <Setter Property="Foreground" Value="{StaticResource iOSTextTertiary}"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="iOSSecondaryButton" TargetType="Button" BasedOn="{StaticResource iOSButton}">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="Foreground" Value="{StaticResource Burgundy}"/>
+            <Setter Property="BorderThickness" Value="0"/>
+        </Style>
+
+        <Style x:Key="iOSTextBox" TargetType="TextBox">
+            <Setter Property="Background" Value="{StaticResource iOSGray5}"/>
+            <Setter Property="Foreground" Value="{StaticResource iOSTextPrimary}"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="FontSize" Value="17"/>
+            <Setter Property="Padding" Value="16,12"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+            <Setter Property="CaretBrush" Value="{StaticResource Burgundy}"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="TextBox">
+                        <Border x:Name="border" 
+                        Background="{TemplateBinding Background}" 
+                        CornerRadius="10"
+                        SnapsToDevicePixels="True">
+                            <ScrollViewer x:Name="PART_ContentHost" 
+                                Focusable="False"
+                                HorizontalScrollBarVisibility="Hidden"
+                                VerticalScrollBarVisibility="Hidden"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="border" Property="Background" Value="{StaticResource iOSGray4}"/>
+                            </Trigger>
+                            <Trigger Property="IsFocused" Value="True">
+                                <Setter TargetName="border" Property="Background" Value="{StaticResource iOSGray4}"/>
+                                <Setter TargetName="border" Property="BorderBrush" Value="{StaticResource Burgundy}"/>
+                                <Setter TargetName="border" Property="BorderThickness" Value="2"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="iOSPasswordBox" TargetType="PasswordBox">
+            <Setter Property="Background" Value="{StaticResource iOSGray5}"/>
+            <Setter Property="Foreground" Value="{StaticResource iOSTextPrimary}"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="FontSize" Value="17"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+            <Setter Property="Padding" Value="16,12"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="PasswordBox">
+                        <Border x:Name="border" 
+                        Background="{TemplateBinding Background}" 
+                        CornerRadius="10"
+                        SnapsToDevicePixels="True">
+                            <ScrollViewer x:Name="PART_ContentHost" 
+                                Focusable="False"
+                                HorizontalScrollBarVisibility="Hidden"
+                                VerticalScrollBarVisibility="Hidden"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="border" Property="Background" Value="{StaticResource iOSGray4}"/>
+                            </Trigger>
+                            <Trigger Property="IsFocused" Value="True">
+                                <Setter TargetName="border" Property="Background" Value="{StaticResource iOSGray4}"/>
+                                <Setter TargetName="border" Property="BorderBrush" Value="{StaticResource Burgundy}"/>
+                                <Setter TargetName="border" Property="BorderThickness" Value="2"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="iOSHeader" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="28"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="Foreground" Value="{StaticResource iOSTextPrimary}"/>
+            <Setter Property="Margin" Value="0,0,0,30"/>
+        </Style>
+
+        <Style x:Key="iOSLabel" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="15"/>
+            <Setter Property="Foreground" Value="{StaticResource iOSTextSecondary}"/>
+            <Setter Property="Margin" Value="0,0,0,8"/>
+            <Setter Property="FontWeight" Value="Medium"/>
+        </Style>
+
+        <Style x:Key="iOSErrorBorder" TargetType="Border">
+            <Setter Property="Background" Value="#FFF4F4"/>
+            <Setter Property="CornerRadius" Value="10"/>
+            <Setter Property="Padding" Value="16"/>
+            <Setter Property="BorderBrush" Value="{StaticResource Burgundy}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Margin" Value="0,0,0,20"/>
+        </Style>
+
+        <Style x:Key="iOSBackButton" TargetType="Button">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Width" Value="44"/>
+            <Setter Property="Height" Value="44"/>
+            <Setter Property="FontSize" Value="20"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="border" 
+                                Background="{TemplateBinding Background}" 
+                                CornerRadius="22">
+                            <ContentPresenter HorizontalAlignment="Center" 
+                                            VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="border" Property="Background" Value="{StaticResource iOSGray4}"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="ValidatedTextBox" TargetType="TextBox" BasedOn="{StaticResource iOSTextBox}">
+            <Style.Triggers>
+                <Trigger Property="Validation.HasError" Value="true">
+                    <Setter Property="BorderBrush" Value="{StaticResource Burgundy}"/>
+                    <Setter Property="BorderThickness" Value="2"/>
+                    <Setter Property="Background" Value="#FFF4F4"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <Style x:Key="ValidatedPasswordBox" TargetType="PasswordBox" BasedOn="{StaticResource iOSPasswordBox}">
+            <Style.Triggers>
+                <Trigger Property="Validation.HasError" Value="true">
+                    <Setter Property="BorderBrush" Value="{StaticResource Burgundy}"/>
+                    <Setter Property="BorderThickness" Value="2"/>
+                    <Setter Property="Background" Value="#FFF4F4"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+    </Window.Resources>
+    
+    <Border CornerRadius="25" 
+            Background="{StaticResource iOSBackground}"
+            ClipToBounds="True">
+
+        <Border.Effect>
+            <DropShadowEffect ShadowDepth="2" 
+                              Direction="270" 
+                              BlurRadius="20" 
+                              Opacity="0.25" 
+                              Color="#8E8E93"/>
+        </Border.Effect>
+
+        <Grid>
+            <Rectangle Fill="{StaticResource iOSBackground}"/>
+
+            <Border Height="60" 
+                    Background="{StaticResource iOSCardBackground}" 
+                    VerticalAlignment="Top" 
+                    BorderBrush="{StaticResource iOSGray4}" 
+                    BorderThickness="0,0,0,1"
+                    CornerRadius="25,25,0,0">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    <Button x:Name="BackButton"
+                            Content="❮"
+                            Style="{StaticResource iOSBackButton}"
+                            Click="BackButton_Click"
+                            Margin="16,0"
+                            Foreground="{StaticResource Burgundy}"/>
+                    <StackPanel Grid.Column="1" 
+                                Orientation="Horizontal"
+                                HorizontalAlignment="Left"
+                                VerticalAlignment="Center" 
+                                Margin="59,0,0,0">
+                        <TextBlock Text="Создать аккаунт"
+                                   FontSize="17"
+                                   FontWeight="Semibold"/>
+                        <TextBlock Text=" | Ф-Студия"
+                                   FontSize="17"
+                                   FontWeight="Semibold"
+                                   Foreground="{StaticResource Burgundy}"
+                                   Margin="8,0,0,0"/>
+                    </StackPanel>
+                </Grid>
+            </Border>
+            
+            <Border Style="{StaticResource iOSCardStyle}" 
+                    VerticalAlignment="Top"
+                    Margin="20,80,20,20"
+                    CornerRadius="14">
+                <ScrollViewer VerticalScrollBarVisibility="Auto"
+                              Padding="2,0,2,0">
+                    <StackPanel>
+                        <StackPanel Margin="0,0,0,10">
+                            <TextBlock Text="Регистрация" Style="{StaticResource iOSHeader}"/>
+                            <TextBlock Text="Создайте учетную запись для доступа к системе"
+                                       Foreground="{StaticResource iOSTextSecondary}"
+                                       FontSize="15"
+                                       Margin="0,-20,0,20"/>
+                        </StackPanel>
+                        <StackPanel>
+                            <TextBlock Text="Логин" Style="{StaticResource iOSLabel}"/>
+                            <TextBox x:Name="UsernameTextBox" 
+                                     Style="{StaticResource ValidatedTextBox}"
+                                     Margin="0,0,0,20"
+                                     Height="48"
+                                     FontSize="17"
+                                     VerticalContentAlignment="Center"/>
+
+                            <TextBlock Text="Пароль" Style="{StaticResource iOSLabel}"/>
+                            <PasswordBox x:Name="PasswordBox" 
+                                         Style="{StaticResource ValidatedPasswordBox}"
+                                         Margin="0,0,0,20"
+                                         PasswordChanged="PasswordBox_PasswordChanged" 
+                                         Height="48"
+                                         VerticalContentAlignment="Center"/>
+
+                            <TextBlock Text="Подтвердите пароль" Style="{StaticResource iOSLabel}"/>
+                            <PasswordBox x:Name="ConfirmPasswordBox" 
+                                         Style="{StaticResource ValidatedPasswordBox}"
+                                         Margin="0,0,0,20"
+                                         PasswordChanged="PasswordBox_PasswordChanged" 
+                                         Height="48"
+                                         VerticalContentAlignment="Center"/>
+
+                            <TextBlock Text="Полное имя" Style="{StaticResource iOSLabel}"/>
+                            <TextBox x:Name="FullNameTextBox" 
+                                     Style="{StaticResource ValidatedTextBox}"
+                                     Margin="0,0,0,20"
+                                     TextChanged="TextBox_TextChanged" 
+                                     Height="48"
+                                     VerticalContentAlignment="Center"/>
+
+                            <TextBlock Text="Электронная почта" Style="{StaticResource iOSLabel}"/>
+                            <TextBox x:Name="EmailTextBox" 
+                                     Style="{StaticResource ValidatedTextBox}"
+                                     Margin="0,0,0,20"
+                                     TextChanged="TextBox_TextChanged" 
+                                     Height="48"
+                                     VerticalContentAlignment="Center"/>
+                        </StackPanel>
+                        <Border Background="{StaticResource iOSGray5}" 
+                                CornerRadius="10" 
+                                Padding="12" 
+                                Margin="0,0,0,20"
+                                Visibility="Collapsed"
+                                x:Name="PasswordValidationPanel">
+                            <StackPanel>
+                                <TextBlock Text="Требования к паролю:" 
+                                           FontWeight="Medium"
+                                           Foreground="{StaticResource Burgundy}"
+                                           Margin="0,0,0,6"/>
+                                <StackPanel>
+                                    <StackPanel Orientation="Horizontal" Margin="0,0,0,4">
+                                        <TextBlock Text="✓" 
+                                                   Foreground="{StaticResource iOSGreen}"
+                                                   Margin="0,0,6,0"/>
+                                        <TextBlock Text="Минимум 8 символов" 
+                                                   FontSize="13"/>
+                                    </StackPanel>
+                                    <StackPanel Orientation="Horizontal" Margin="0,0,0,4">
+                                        <TextBlock Text="○" 
+                                                   Foreground="{StaticResource iOSGray2}"
+                                                   Margin="0,0,6,0"/>
+                                        <TextBlock Text="Заглавные и строчные буквы" 
+                                                   FontSize="13"/>
+                                    </StackPanel>
+                                    <StackPanel Orientation="Horizontal">
+                                        <TextBlock Text="○" 
+                                                   Foreground="{StaticResource iOSGray2}"
+                                                   Margin="0,0,6,0"/>
+                                        <TextBlock Text="Цифры и специальные символы" 
+                                                   FontSize="13"/>
+                                    </StackPanel>
+                                </StackPanel>
+                            </StackPanel>
+                        </Border>
+
+                        <Border x:Name="ErrorBorder"
+                                Style="{StaticResource iOSErrorBorder}"
+                                Visibility="Collapsed">
+                            <StackPanel>
+                                <TextBlock Text="🚫" 
+                                           FontSize="20"
+                                           HorizontalAlignment="Center"
+                                           Margin="0,0,0,8"/>
+                                <TextBlock x:Name="ErrorMessage" 
+                                           Foreground="{StaticResource Burgundy}"
+                                           TextWrapping="Wrap"
+                                           FontSize="15"
+                                           TextAlignment="Center"
+                                           FontWeight="Medium"/>
+                            </StackPanel>
+                        </Border>
+                        <Button x:Name="RegisterButton"
+                                Content="Создать аккаунт"
+                                Style="{StaticResource iOSButton}"
+                                Click="RegisterButton_Click"
+                                Margin="0,0,0,20" 
+                                Height="50" 
+                                HorizontalAlignment="Stretch"/>
+
+                        <TextBlock Text="Нажимая «Создать аккаунт», вы соглашаетесь с нашими Условиями использования и Политикой конфиденциальности."
+                                   Foreground="{StaticResource iOSTextSecondary}"
+                                   FontSize="13"
+                                   TextWrapping="Wrap"
+                                   TextAlignment="Center"/>
+                    </StackPanel>
+                </ScrollViewer>
+            </Border>
+        </Grid>
+    </Border>
+</Window>

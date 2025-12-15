@@ -1,0 +1,668 @@
+﻿<Window x:Class="Курсовая_Покупки_в_магазине_одежды_.Views.SalesAppWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Ф-Студия | Касса" Height="820" Width="1550"
+        WindowStartupLocation="CenterScreen"
+        Background="#F2F2F7"
+        WindowStyle="None"
+        AllowsTransparency="True"
+        Loaded="Window_Loaded"
+        MouseRightButtonDown="Window_MouseRightButtonDown"
+        MouseLeftButtonDown="Window_MouseLeftButtonDown">
+
+    <Window.Resources>
+        <SolidColorBrush x:Key="iOSBackground" Color="#F2F2F7"/>
+        <SolidColorBrush x:Key="iOSCardBackground" Color="#FFFFFF"/>
+        <SolidColorBrush x:Key="Burgundy" Color="#800020"/>
+        <SolidColorBrush x:Key="BurgundyLight" Color="#A52A52"/>
+        <SolidColorBrush x:Key="BurgundyDark" Color="#5B0013"/>
+        <SolidColorBrush x:Key="iOSGreen" Color="#34C759"/>
+        <SolidColorBrush x:Key="iOSRed" Color="#FF3B30"/>
+        <SolidColorBrush x:Key="iOSOrange" Color="#FF9500"/>
+        <SolidColorBrush x:Key="iOSPurple" Color="#AF52DE"/>
+        <SolidColorBrush x:Key="iOSGray1" Color="#8E8E93"/>
+        <SolidColorBrush x:Key="iOSGray2" Color="#C7C7CC"/>
+        <SolidColorBrush x:Key="iOSGray3" Color="#D1D1D6"/>
+        <SolidColorBrush x:Key="iOSGray4" Color="#E5E5EA"/>
+        <SolidColorBrush x:Key="iOSGray5" Color="#F2F2F7"/>
+        <SolidColorBrush x:Key="iOSTextPrimary" Color="#000000"/>
+        <SolidColorBrush x:Key="iOSTextSecondary" Color="#8E8E93"/>
+        <SolidColorBrush x:Key="iOSTextTertiary" Color="#C7C7CC"/>
+
+        <Style x:Key="iOSCardStyle" TargetType="Border">
+            <Setter Property="Background" Value="{StaticResource iOSCardBackground}"/>
+            <Setter Property="CornerRadius" Value="14"/>
+            <Setter Property="Margin" Value="0,0,0,8"/>
+            <Setter Property="Padding" Value="16"/>
+            <Setter Property="Effect">
+                <Setter.Value>
+                    <DropShadowEffect ShadowDepth="0" BlurRadius="20" 
+                                Opacity="0.1" Color="#000000"/>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="iOSSectionTitle" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="17"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Foreground" Value="{StaticResource iOSTextPrimary}"/>
+            <Setter Property="Margin" Value="0,0,0,12"/>
+        </Style>
+
+        <Style x:Key="iOSProductCard" TargetType="Border">
+            <Setter Property="Background" Value="{StaticResource iOSCardBackground}"/>
+            <Setter Property="CornerRadius" Value="12"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Padding" Value="12"/>
+            <Setter Property="Effect">
+                <Setter.Value>
+                    <DropShadowEffect ShadowDepth="0" BlurRadius="8" 
+                                Opacity="0.06" Color="#000000"/>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="iOSButton" TargetType="Button">
+            <Setter Property="Background" Value="{StaticResource iOSGray5}"/>
+            <Setter Property="Foreground" Value="{StaticResource Burgundy}"/>
+            <Setter Property="FontSize" Value="16"/>
+            <Setter Property="FontWeight" Value="Medium"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Height" Value="44"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="border" 
+                            Background="{TemplateBinding Background}" 
+                            CornerRadius="10"
+                            Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" 
+                                        VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="border" Property="Opacity" Value="0.8"/>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="border" Property="Opacity" Value="0.6"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="iOSPrimaryButton" TargetType="Button" BasedOn="{StaticResource iOSButton}">
+            <Setter Property="Background" Value="{StaticResource Burgundy}"/>
+            <Setter Property="Foreground" Value="White"/>
+        </Style>
+
+        <Style x:Key="iOSSecondaryButton" TargetType="Button" BasedOn="{StaticResource iOSButton}">
+            <Setter Property="Background" Value="{StaticResource iOSGray5}"/>
+            <Setter Property="Foreground" Value="{StaticResource Burgundy}"/>
+        </Style>
+
+        <Style x:Key="iOSAddToCartButton" TargetType="Button" BasedOn="{StaticResource iOSButton}">
+            <Setter Property="Background" Value="{StaticResource Burgundy}"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="Height" Value="36"/>
+            <Setter Property="FontSize" Value="14"/>
+        </Style>
+
+        <Style x:Key="iOSTextBox" TargetType="TextBox">
+            <Setter Property="Background" Value="{StaticResource iOSGray5}"/>
+            <Setter Property="Foreground" Value="{StaticResource iOSTextPrimary}"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="FontSize" Value="16"/>
+            <Setter Property="Padding" Value="12"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="TextBox">
+                        <Border x:Name="border" 
+                            Background="{TemplateBinding Background}" 
+                            CornerRadius="10">
+                            <ScrollViewer x:Name="PART_ContentHost" 
+                                    Margin="{TemplateBinding Padding}"/>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="iOSHeader" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="28"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="Foreground" Value="{StaticResource iOSTextPrimary}"/>
+        </Style>
+
+        <Style x:Key="iOSSubtitle" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="Foreground" Value="{StaticResource iOSTextSecondary}"/>
+            <Setter Property="Margin" Value="0,4,0,0"/>
+        </Style>
+
+        <Style x:Key="iOSCloseShiftButton" TargetType="Button" BasedOn="{StaticResource iOSButton}">
+            <Setter Property="Background" Value="{StaticResource BurgundyDark}"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="Height" Value="44"/>
+            <Setter Property="FontSize" Value="16"/>
+        </Style>
+
+        <Style x:Key="iOSTotalPaymentButton" TargetType="Button" BasedOn="{StaticResource iOSPrimaryButton}">
+            <Setter Property="Background" Value="#E5E5EA"/>
+            <Setter Property="Foreground" Value="#8E8E93"/>
+        </Style>
+
+        <Style x:Key="iOSTotalPaymentButtonActive" TargetType="Button" BasedOn="{StaticResource iOSPrimaryButton}">
+            <Setter Property="Background" Value="{StaticResource Burgundy}"/>
+            <Setter Property="Foreground" Value="White"/>
+        </Style>
+
+        <Style x:Key="iOSMenuButtonActive" TargetType="Button" BasedOn="{StaticResource iOSButton}">
+            <Setter Property="Background" Value="{StaticResource Burgundy}"/>
+            <Setter Property="Foreground" Value="White"/>
+        </Style>
+
+        <Style x:Key="iOSCategoryButton" TargetType="Button" BasedOn="{StaticResource iOSButton}">
+            <Setter Property="Background" Value="{StaticResource iOSGray5}"/>
+            <Setter Property="Foreground" Value="{StaticResource Burgundy}"/>
+            <Setter Property="Height" Value="36"/>
+            <Setter Property="FontSize" Value="14"/>
+        </Style>
+
+        <Style x:Key="iOSCategoryButtonActive" TargetType="Button" BasedOn="{StaticResource iOSButton}">
+            <Setter Property="Background" Value="{StaticResource Burgundy}"/>
+            <Setter Property="Foreground" Value="White"/>
+        </Style>
+    </Window.Resources>
+
+    <Grid Background="{StaticResource iOSBackground}">
+        <Border Height="44" Background="{StaticResource iOSCardBackground}" 
+            VerticalAlignment="Top" 
+            BorderBrush="{StaticResource iOSGray4}" BorderThickness="0,0,0,1">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center" Margin="16,0">
+                    <TextBlock Text="Ф-Студия"
+                           FontSize="17"
+                           FontWeight="Semibold"/>
+                    <TextBlock Text=" | Касса"
+                           FontSize="17"
+                           FontWeight="Semibold"
+                           Foreground="{StaticResource Burgundy}"
+                           Margin="4,0,0,0"/>
+                </StackPanel>
+
+                <Grid Grid.Column="1">
+                </Grid>
+
+                <StackPanel Grid.Column="2" Orientation="Horizontal" Margin="0,0,16,0">
+                    <Button x:Name="CloseShiftBtn" 
+                        Content="📤 Закрыть смену"
+                        Style="{StaticResource iOSCloseShiftButton}"
+                        Height="30"
+                        FontSize="12"
+                        Padding="12,0"
+                        Click="CloseShiftBtn_Click"
+                        ToolTip="Закрыть текущую смену"
+                        Margin="0,0,10,0"/>
+
+                    <Button x:Name="MinimizeBtn" 
+                        Content="─"
+                        Width="30" Height="30"
+                        Background="Transparent"
+                        BorderThickness="0"
+                        FontSize="16"
+                        FontWeight="Bold"
+                        Foreground="{StaticResource Burgundy}"
+                        Click="MinimizeBtn_Click"/>
+
+                    <Button x:Name="CloseBtn" 
+                        Content="✕"
+                        Width="30" Height="30"
+                        Background="Transparent"
+                        BorderThickness="0"
+                        FontSize="16"
+                        Foreground="{StaticResource Burgundy}"
+                        Click="CloseBtn_Click"
+                        Margin="10,0,0,0"/>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <Grid Margin="16,60,16,16">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="320"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="380"/>
+            </Grid.ColumnDefinitions>
+
+            <ScrollViewer Grid.Column="0" Margin="0,0,12,0" VerticalScrollBarVisibility="Auto">
+                <StackPanel>
+                    <Border Style="{StaticResource iOSCardStyle}" Margin="0,0,0,16">
+                        <StackPanel>
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+
+                                <Border Width="44" Height="44" 
+                                    Background="{StaticResource Burgundy}" 
+                                    CornerRadius="22"
+                                    Margin="0,0,12,0">
+                                    <TextBlock Text="👨‍💼" 
+                                           FontSize="20"
+                                           HorizontalAlignment="Center"
+                                           VerticalAlignment="Center"/>
+                                </Border>
+
+                                <StackPanel Grid.Column="1">
+                                    <TextBlock x:Name="CashierName" 
+                                           Text="Продавец" 
+                                           FontSize="17"
+                                           FontWeight="Semibold"/>
+                                    <TextBlock x:Name="CashierRole" 
+                                           Text="Seller" 
+                                           FontSize="13"
+                                           Foreground="{StaticResource iOSTextSecondary}"
+                                           Margin="0,2,0,0"/>
+                                </StackPanel>
+                            </Grid>
+
+                            <Border Background="{StaticResource iOSGray5}" 
+                                CornerRadius="10" 
+                                Margin="0,12,0,0" 
+                                Padding="12">
+                                <StackPanel>
+                                    <StackPanel Margin="0,0,0,8">
+                                        <TextBlock Text="Текущая смена" 
+                                               FontSize="13"
+                                               Foreground="{StaticResource iOSTextSecondary}"/>
+                                        <TextBlock x:Name="ShiftNumberText" 
+                                               Text="Смена №1" 
+                                               FontSize="22"
+                                               FontWeight="Bold"
+                                               Foreground="{StaticResource Burgundy}"/>
+                                    </StackPanel>
+                                    <StackPanel>
+                                        <TextBlock Text="Текущий чек" 
+                                               FontSize="13"
+                                               Foreground="{StaticResource iOSTextSecondary}"
+                                               Margin="0,8,0,0"/>
+                                        <TextBlock x:Name="CurrentReceiptText" 
+                                               Text="Чек №1" 
+                                               FontSize="17"
+                                               FontWeight="Semibold"/>
+                                    </StackPanel>
+                                </StackPanel>
+                            </Border>
+                        </StackPanel>
+                    </Border>
+
+                    <Border Style="{StaticResource iOSCardStyle}">
+                        <StackPanel>
+                            <TextBlock Text="Меню" Style="{StaticResource iOSSectionTitle}"/>
+
+                            <StackPanel x:Name="MenuPanel">
+                                <Button x:Name="MenuProductsBtn" 
+                                    Content="🛍️ Товары"
+                                    Style="{StaticResource iOSSecondaryButton}"
+                                    Margin="0,0,0,8"
+                                    Click="MenuButton_Click"
+                                    Tag="products"/>
+
+                                <Button x:Name="MenuReceiptsBtn" 
+                                    Content="🧾 Чеки"
+                                    Style="{StaticResource iOSSecondaryButton}"
+                                    Margin="0,0,0,8"
+                                    Click="MenuButton_Click"
+                                    Tag="receipts"/>
+
+                                <Button x:Name="MenuShiftsBtn" 
+                                    Content="🕒 Смены"
+                                    Style="{StaticResource iOSSecondaryButton}"
+                                    Margin="0,0,0,8"
+                                    Click="MenuButton_Click"
+                                    Tag="shifts"/>
+                            </StackPanel>
+
+                            <Border x:Name="SearchPanel" 
+                                Margin="0,12,0,0" 
+                                Visibility="Visible">
+                                <StackPanel>
+                                    <TextBlock Text="Поиск" Style="{StaticResource iOSSectionTitle}"/>
+
+                                    <Border Background="{StaticResource iOSGray5}" 
+                                        CornerRadius="10" 
+                                        Padding="12,0">
+                                        <Grid>
+                                            <TextBox x:Name="SearchBox" 
+                                                 Style="{StaticResource iOSTextBox}"
+                                                 Text="Артикул или название..."
+                                                 Foreground="{StaticResource iOSTextTertiary}"
+                                                 TextChanged="SearchBox_TextChanged"
+                                                 GotFocus="SearchBox_GotFocus"
+                                                 LostFocus="SearchBox_LostFocus"/>
+                                            <TextBlock Text="🔍" 
+                                                   Foreground="{StaticResource Burgundy}"
+                                                   HorizontalAlignment="Right" 
+                                                   VerticalAlignment="Center" 
+                                                   Margin="0,0,12,0"/>
+                                        </Grid>
+                                    </Border>
+                                </StackPanel>
+                            </Border>
+
+                            <Border x:Name="CategoriesPanelContainer" 
+                                Margin="0,12,0,0" 
+                                Visibility="Visible">
+                                <StackPanel>
+                                    <TextBlock Text="Категории" Style="{StaticResource iOSSectionTitle}"/>
+
+                                    <ScrollViewer VerticalScrollBarVisibility="Auto" Height="180">
+                                        <StackPanel x:Name="CategoriesPanel">
+                                        </StackPanel>
+                                    </ScrollViewer>
+                                </StackPanel>
+                            </Border>
+
+                            <Border x:Name="ReceiptsPanel" 
+                                Margin="0,12,0,0" 
+                                Visibility="Collapsed">
+                                <StackPanel>
+                                    <TextBlock Text="Фильтры чеков" Style="{StaticResource iOSSectionTitle}"/>
+
+                                    <Border Background="{StaticResource iOSGray5}" 
+                                        CornerRadius="10" 
+                                        Padding="12" 
+                                        Margin="0,0,0,12">
+                                        <StackPanel>
+                                            <TextBlock Text="Период" 
+                                                   FontWeight="Medium" 
+                                                   Margin="0,0,0,8"/>
+
+                                            <StackPanel Orientation="Horizontal">
+                                                <Button x:Name="FilterTodayBtn" 
+                                                    Content="Сегодня"
+                                                    Style="{StaticResource iOSPrimaryButton}"
+                                                    Margin="0,0,8,0"
+                                                    Click="FilterDate_Click"
+                                                    Tag="today"/>
+                                                <Button x:Name="FilterWeekBtn" 
+                                                    Content="Неделя"
+                                                    Style="{StaticResource iOSSecondaryButton}"
+                                                    Margin="0,0,8,0"
+                                                    Click="FilterDate_Click"
+                                                    Tag="week"/>
+                                                <Button x:Name="FilterMonthBtn" 
+                                                    Content="Месяц"
+                                                    Style="{StaticResource iOSSecondaryButton}"
+                                                    Margin="0,0,8,0"
+                                                    Click="FilterDate_Click"
+                                                    Tag="month"/>
+                                            </StackPanel>
+                                        </StackPanel>
+                                    </Border>
+
+                                    <Border Background="{StaticResource iOSGray5}" 
+                                        CornerRadius="10" 
+                                        Padding="12">
+                                        <StackPanel>
+                                            <TextBlock Text="Статистика" 
+                                                   FontWeight="Medium" 
+                                                   Margin="0,0,0,8"/>
+
+                                            <StackPanel Margin="0,0,0,8">
+                                                <TextBlock Text="Всего чеков" 
+                                                       FontSize="13"
+                                                       Foreground="{StaticResource iOSTextSecondary}"/>
+                                                <TextBlock x:Name="TotalReceiptsText" 
+                                                       Text="0" 
+                                                       FontSize="20"
+                                                       FontWeight="Bold"
+                                                       Foreground="{StaticResource Burgundy}"/>
+                                            </StackPanel>
+
+                                            <StackPanel>
+                                                <TextBlock Text="Общая сумма" 
+                                                       FontSize="13"
+                                                       Foreground="{StaticResource iOSTextSecondary}"/>
+                                                <TextBlock x:Name="TotalReceiptsAmountText" 
+                                                       Text="0 ₽" 
+                                                       FontSize="20"
+                                                       FontWeight="Bold"
+                                                       Foreground="{StaticResource Burgundy}"/>
+                                            </StackPanel>
+                                        </StackPanel>
+                                    </Border>
+                                </StackPanel>
+                            </Border>
+
+                            <Border x:Name="ShiftsPanel" 
+                                Margin="0,12,0,0" 
+                                Visibility="Collapsed">
+                                <StackPanel>
+                                    <TextBlock Text="История смен" Style="{StaticResource iOSSectionTitle}"/>
+                                    <ScrollViewer VerticalScrollBarVisibility="Auto" Height="300">
+                                        <StackPanel x:Name="ShiftsListPanel">
+                                        </StackPanel>
+                                    </ScrollViewer>
+                                </StackPanel>
+                            </Border>
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+            </ScrollViewer>
+
+            <Border Grid.Column="1" Margin="12,0" Style="{StaticResource iOSCardStyle}">
+                <Grid>
+                    <Border x:Name="ProductsContentPanel" Visibility="Visible">
+                        <Grid>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="*"/>
+                            </Grid.RowDefinitions>
+
+                            <StackPanel Grid.Row="0" Margin="0,0,0,16">
+                                <TextBlock x:Name="CategoryTitle" 
+                                       Text="Все товары" 
+                                       Style="{StaticResource iOSHeader}"/>
+                                <TextBlock x:Name="ProductsCountText" 
+                                       Text="Выберите товар для добавления в чек" 
+                                       Style="{StaticResource iOSSubtitle}"/>
+                            </StackPanel>
+
+                            <ScrollViewer Grid.Row="1" 
+                                      VerticalScrollBarVisibility="Auto"
+                                      Padding="0">
+                                <WrapPanel x:Name="ProductsPanel">
+                                </WrapPanel>
+                            </ScrollViewer>
+                        </Grid>
+                    </Border>
+
+                    <Border x:Name="ReceiptsContentPanel" Visibility="Collapsed">
+                        <Grid>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="*"/>
+                            </Grid.RowDefinitions>
+
+                            <StackPanel Grid.Row="0" Margin="0,0,0,16">
+                                <TextBlock Text="История чеков" 
+                                       Style="{StaticResource iOSHeader}"/>
+                                <TextBlock x:Name="ReceiptsFilterText" 
+                                       Text="Чеки за сегодня" 
+                                       Style="{StaticResource iOSSubtitle}"/>
+                            </StackPanel>
+
+                            <ScrollViewer Grid.Row="1" 
+                                      VerticalScrollBarVisibility="Auto"
+                                      Padding="0">
+                                <StackPanel x:Name="ReceiptsListPanel">
+                                </StackPanel>
+                            </ScrollViewer>
+                        </Grid>
+                    </Border>
+
+                    <Border x:Name="ShiftsContentPanel" Visibility="Collapsed">
+                        <Grid>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="*"/>
+                            </Grid.RowDefinitions>
+
+                            <StackPanel Grid.Row="0" Margin="0,0,0,16">
+                                <TextBlock Text="История смен" 
+                                       Style="{StaticResource iOSHeader}"/>
+                                <TextBlock Text="Все проведенные смены" 
+                                       Style="{StaticResource iOSSubtitle}"/>
+                            </StackPanel>
+
+                            <ScrollViewer Grid.Row="1" 
+                                      VerticalScrollBarVisibility="Auto"
+                                      Padding="0">
+                                <StackPanel x:Name="ShiftsListPanelContent">
+                                </StackPanel>
+                            </ScrollViewer>
+                        </Grid>
+                    </Border>
+                </Grid>
+            </Border>
+
+            <Border Grid.Column="2" Margin="12,0,0,0" Style="{StaticResource iOSCardStyle}">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+
+                    <StackPanel Grid.Row="0" Margin="0,0,0,16">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+
+                            <StackPanel Grid.Column="0">
+                                <TextBlock Text="Корзина" 
+                                       Style="{StaticResource iOSHeader}"/>
+                                <TextBlock x:Name="ReceiptNumberText" 
+                                       Text="Чек №1" 
+                                       Style="{StaticResource iOSSubtitle}"/>
+                            </StackPanel>
+                        </Grid>
+                    </StackPanel>
+
+                    <ScrollViewer Grid.Row="1" 
+                              VerticalScrollBarVisibility="Auto" 
+                              Margin="0,0,0,16">
+                        <ItemsControl x:Name="CartItemsControl">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Border Margin="0,0,0,8" 
+                                        Padding="12" 
+                                        Background="{StaticResource iOSGray5}"
+                                        CornerRadius="10">
+                                        <Grid>
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="Auto"/>
+                                                <ColumnDefinition Width="*"/>
+                                                <ColumnDefinition Width="Auto"/>
+                                            </Grid.ColumnDefinitions>
+
+                                            <Border Grid.Column="0" 
+                                                Width="48" 
+                                                Height="48" 
+                                                Background="{StaticResource BurgundyLight}"
+                                                CornerRadius="10"
+                                                Margin="0,0,12,0">
+                                                <TextBlock Text="{Binding Icon}" 
+                                                       FontSize="20"
+                                                       HorizontalAlignment="Center"
+                                                       VerticalAlignment="Center"
+                                                       Foreground="White"/>
+                                            </Border>
+
+                                            <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                                                <TextBlock Text="{Binding Name}" 
+                                                       FontWeight="SemiBold"
+                                                       TextWrapping="Wrap"/>
+                                                <TextBlock Text="{Binding Details}" 
+                                                       Foreground="{StaticResource iOSTextSecondary}" 
+                                                       FontSize="13"
+                                                       Margin="0,2,0,0"/>
+                                            </StackPanel>
+
+                                            <StackPanel Grid.Column="2" 
+                                                    HorizontalAlignment="Right"
+                                                    VerticalAlignment="Center">
+                                                <Border Background="White" 
+                                                    CornerRadius="8"
+                                                    Padding="6,0"
+                                                    Margin="0,0,0,4"
+                                                    BorderThickness="1"
+                                                    BorderBrush="{StaticResource BurgundyLight}">
+                                                    <StackPanel Orientation="Horizontal">
+                                                        <Button Content="−" 
+                                                            Width="24" 
+                                                            Height="24" 
+                                                            Padding="0"
+                                                            Background="Transparent"
+                                                            BorderThickness="0"
+                                                            FontSize="16"
+                                                            Foreground="{StaticResource Burgundy}"
+                                                            Click="DecreaseQuantity_Click"
+                                                            Tag="{Binding ProductId}"/>
+                                                        <TextBlock Text="{Binding Quantity}" 
+                                                               Width="28" 
+                                                               TextAlignment="Center" 
+                                                               VerticalAlignment="Center"
+                                                               FontWeight="Medium"/>
+                                                        <Button Content="+" 
+                                                            Width="24" 
+                                                            Height="24" 
+                                                            Padding="0"
+                                                            Background="Transparent"
+                                                            BorderThickness="0"
+                                                            FontSize="16"
+                                                            Foreground="{StaticResource Burgundy}"
+                                                            Click="IncreaseQuantity_Click"
+                                                            Tag="{Binding ProductId}"/>
+                                                    </StackPanel>
+                                                </Border>
+
+                                                <TextBlock Text="{Binding TotalPrice, StringFormat='{}{0:N0} ₽'}" 
+                                                       FontWeight="Bold"
+                                                       Foreground="{StaticResource Burgundy}"
+                                                       HorizontalAlignment="Right"/>
+                                            </StackPanel>
+                                        </Grid>
+                                    </Border>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </ScrollViewer>
+
+                    <Button x:Name="TotalPaymentBtn" 
+                        Grid.Row="2"
+                        Content="Итого к оплате..."
+                        Style="{StaticResource iOSTotalPaymentButton}"
+                        Height="56"
+                        FontSize="18"
+                        HorizontalAlignment="Stretch"
+                        Click="TotalPaymentBtn_Click"
+                        IsEnabled="False"/>
+                </Grid>
+            </Border>
+        </Grid>
+    </Grid>
+</Window>

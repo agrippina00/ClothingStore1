@@ -1,0 +1,1006 @@
+﻿<Window x:Class="Курсовая_Покупки_в_магазине_одежды_.Views.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="clr-namespace:Курсовая_Покупки_в_магазине_одежды_.Views"
+        Title="Ф-Студия | Администратор" Height="900" Width="1650"
+        WindowStartupLocation="CenterScreen"
+        Background="#F2F2F7"
+        WindowStyle="None"
+        AllowsTransparency="True"
+        Loaded="Window_Loaded"
+        MouseRightButtonDown="Window_MouseRightButtonDown"
+        MouseLeftButtonDown="Window_MouseLeftButtonDown">
+
+    <Window.Resources>
+        <!-- iOS стиль цветов -->
+        <SolidColorBrush x:Key="iOSBackground" Color="#F2F2F7"/>
+        <SolidColorBrush x:Key="iOSCardBackground" Color="#FFFFFF"/>
+        <SolidColorBrush x:Key="Burgundy" Color="#800020"/>
+        <SolidColorBrush x:Key="BurgundyLight" Color="#A52A52"/>
+        <SolidColorBrush x:Key="BurgundyDark" Color="#5B0013"/>
+        <SolidColorBrush x:Key="iOSGreen" Color="#34C759"/>
+        <SolidColorBrush x:Key="iOSRed" Color="#FF3B30"/>
+        <SolidColorBrush x:Key="iOSOrange" Color="#FF9500"/>
+        <SolidColorBrush x:Key="iOSPurple" Color="#AF52DE"/>
+        <SolidColorBrush x:Key="iOSGray1" Color="#8E8E93"/>
+        <SolidColorBrush x:Key="iOSGray2" Color="#C7C7CC"/>
+        <SolidColorBrush x:Key="iOSGray3" Color="#D1D1D6"/>
+        <SolidColorBrush x:Key="iOSGray4" Color="#E5E5EA"/>
+        <SolidColorBrush x:Key="iOSGray5" Color="#F2F2F7"/>
+        <SolidColorBrush x:Key="iOSTextPrimary" Color="#000000"/>
+        <SolidColorBrush x:Key="iOSTextSecondary" Color="#8E8E93"/>
+        <SolidColorBrush x:Key="iOSTextTertiary" Color="#C7C7CC"/>
+
+        <!-- Конвертеры -->
+        <local:RoleToColorConverter x:Key="RoleToColorConverter"/>
+        <local:BoolToStatusConverter x:Key="BoolToStatusConverter"/>
+        <local:BoolToStatusTextConverter x:Key="BoolToStatusTextConverter"/>
+        <!-- Стили -->
+        <Style x:Key="iOSCardStyle" TargetType="Border">
+            <Setter Property="Background" Value="{StaticResource iOSCardBackground}"/>
+            <Setter Property="CornerRadius" Value="14"/>
+            <Setter Property="Margin" Value="0,0,0,8"/>
+            <Setter Property="Padding" Value="16"/>
+            <Setter Property="Effect">
+                <Setter.Value>
+                    <DropShadowEffect ShadowDepth="0" BlurRadius="20" 
+                                    Opacity="0.1" Color="#000000"/>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="iOSSectionTitle" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="17"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Foreground" Value="{StaticResource iOSTextPrimary}"/>
+            <Setter Property="Margin" Value="0,0,0,12"/>
+        </Style>
+
+        <Style x:Key="iOSItemCard" TargetType="Border">
+            <Setter Property="Background" Value="{StaticResource iOSCardBackground}"/>
+            <Setter Property="CornerRadius" Value="12"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Padding" Value="12"/>
+            <Setter Property="Effect">
+                <Setter.Value>
+                    <DropShadowEffect ShadowDepth="0" BlurRadius="8" 
+                                    Opacity="0.06" Color="#000000"/>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="iOSButton" TargetType="Button">
+            <Setter Property="Background" Value="{StaticResource iOSGray5}"/>
+            <Setter Property="Foreground" Value="{StaticResource Burgundy}"/>
+            <Setter Property="FontSize" Value="16"/>
+            <Setter Property="FontWeight" Value="Medium"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Height" Value="44"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="border" 
+                                Background="{TemplateBinding Background}" 
+                                CornerRadius="10"
+                                Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" 
+                                            VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="border" Property="Opacity" Value="0.8"/>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="border" Property="Opacity" Value="0.6"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="iOSPrimaryButton" TargetType="Button" BasedOn="{StaticResource iOSButton}">
+            <Setter Property="Background" Value="{StaticResource Burgundy}"/>
+            <Setter Property="Foreground" Value="White"/>
+        </Style>
+
+        <Style x:Key="iOSSecondaryButton" TargetType="Button" BasedOn="{StaticResource iOSButton}">
+            <Setter Property="Background" Value="{StaticResource iOSGray5}"/>
+            <Setter Property="Foreground" Value="{StaticResource Burgundy}"/>
+        </Style>
+
+        <Style x:Key="iOSDangerButton" TargetType="Button" BasedOn="{StaticResource iOSButton}">
+            <Setter Property="Background" Value="{StaticResource iOSRed}"/>
+            <Setter Property="Foreground" Value="White"/>
+        </Style>
+
+        <Style x:Key="iOSTextBox" TargetType="TextBox">
+            <Setter Property="Background" Value="{StaticResource iOSGray5}"/>
+            <Setter Property="Foreground" Value="{StaticResource iOSTextPrimary}"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="FontSize" Value="16"/>
+            <Setter Property="Padding" Value="12"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="TextBox">
+                        <Border x:Name="border" 
+                                Background="{TemplateBinding Background}" 
+                                CornerRadius="10">
+                            <ScrollViewer x:Name="PART_ContentHost" 
+                                        Margin="{TemplateBinding Padding}"/>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="iOSHeader" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="28"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="Foreground" Value="{StaticResource iOSTextPrimary}"/>
+        </Style>
+
+        <Style x:Key="iOSSubtitle" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="Foreground" Value="{StaticResource iOSTextSecondary}"/>
+            <Setter Property="Margin" Value="0,4,0,0"/>
+        </Style>
+
+        <!-- Стиль для DataGrid в стиле iOS -->
+        <Style x:Key="iOSDataGrid" TargetType="DataGrid">
+            <Setter Property="Background" Value="{StaticResource iOSCardBackground}"/>
+            <Setter Property="BorderBrush" Value="{StaticResource iOSGray4}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="RowBackground" Value="Transparent"/>
+            <Setter Property="AlternatingRowBackground" Value="#F8F8F8"/>
+            <Setter Property="HeadersVisibility" Value="Column"/>
+            <Setter Property="CanUserAddRows" Value="False"/>
+            <Setter Property="CanUserDeleteRows" Value="False"/>
+            <Setter Property="CanUserResizeRows" Value="False"/>
+            <Setter Property="AutoGenerateColumns" Value="False"/>
+            <Setter Property="SelectionMode" Value="Single"/>
+            <Setter Property="SelectionUnit" Value="FullRow"/>
+            <Setter Property="GridLinesVisibility" Value="None"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="Foreground" Value="{StaticResource iOSTextPrimary}"/>
+        </Style>
+
+        <Style x:Key="iOSDataGridColumnHeader" TargetType="DataGridColumnHeader">
+            <Setter Property="Background" Value="{StaticResource iOSGray5}"/>
+            <Setter Property="Foreground" Value="{StaticResource iOSTextPrimary}"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Height" Value="44"/>
+            <Setter Property="Padding" Value="12,0"/>
+            <Setter Property="BorderThickness" Value="0,0,0,1"/>
+            <Setter Property="BorderBrush" Value="{StaticResource iOSGray4}"/>
+        </Style>
+    </Window.Resources>
+
+    <Grid Background="{StaticResource iOSBackground}">
+        <!-- Заголовок окна в стиле iOS -->
+        <Border Height="44" Background="{StaticResource iOSCardBackground}" 
+                VerticalAlignment="Top" 
+                BorderBrush="{StaticResource iOSGray4}" BorderThickness="0,0,0,1">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <!-- Название магазина -->
+                <TextBlock Grid.Column="0" 
+                           Text="Ф-Студия | Администратор"
+                           FontSize="17"
+                           FontWeight="Semibold"
+                           HorizontalAlignment="Left"
+                           VerticalAlignment="Center"
+                           Margin="16,0"/>
+
+                <!-- Пустая середина -->
+                <Grid Grid.Column="1">
+                    <!-- Можно добавить что-то в будущем -->
+                </Grid>
+
+                <!-- Кнопки управления -->
+                <StackPanel Grid.Column="2" Orientation="Horizontal" Margin="0,0,16,0">
+                    <Button x:Name="HomeBtn" 
+                            Content="🏠"
+                            Width="30" Height="30"
+                            Background="Transparent"
+                            BorderThickness="0"
+                            FontSize="16"
+                            Click="HomeBtn_Click"
+                            ToolTip="На главную"
+                            Margin="0,0,10,0"/>
+
+
+
+                    <Button x:Name="MinimizeBtn" 
+                            Content="─"
+                            Width="30" Height="30"
+                            Background="Transparent"
+                            BorderThickness="0"
+                            FontSize="16"
+                            FontWeight="Bold"
+                            Click="MinimizeBtn_Click"/>
+
+                    <Button x:Name="CloseBtn" 
+                            Content="✕"
+                            Width="30" Height="30"
+                            Background="Transparent"
+                            BorderThickness="0"
+                            FontSize="16"
+                            Foreground="{StaticResource iOSTextSecondary}"
+                            Click="CloseBtn_Click"
+                            Margin="10,0,0,0"/>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <!-- Основной контент -->
+        <Grid Margin="16,60,16,16">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="280"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- ========== ЛЕВАЯ ПАНЕЛЬ: Меню администратора ========== -->
+            <Border Grid.Column="0" Margin="0,0,12,0" Style="{StaticResource iOSCardStyle}">
+                <StackPanel>
+                    <!-- Карточка администратора -->
+                    <Border Style="{StaticResource iOSCardStyle}" Padding="16" Margin="0,0,0,16">
+                        <StackPanel>
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+
+                                <!-- Аватар администратора -->
+                                <Border Width="48" Height="48" 
+                                        Background="{StaticResource Burgundy}" 
+                                        CornerRadius="24"
+                                        Margin="0,0,12,0">
+                                    <TextBlock Text="👑" 
+                                               FontSize="24"
+                                               HorizontalAlignment="Center"
+                                               VerticalAlignment="Center"/>
+                                </Border>
+
+                                <!-- Инфо об администраторе -->
+                                <StackPanel Grid.Column="1">
+                                    <TextBlock x:Name="AdminName" 
+                                               Text="Администратор" 
+                                               FontSize="18"
+                                               FontWeight="Semibold"/>
+                                    <TextBlock x:Name="AdminRole" 
+                                               Text="System Administrator" 
+                                               FontSize="13"
+                                               Foreground="{StaticResource iOSTextSecondary}"
+                                               Margin="0,2,0,0"/>
+                                </StackPanel>
+                            </Grid>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- Меню администратора -->
+                    <StackPanel>
+                        <TextBlock Text="Администрирование" Style="{StaticResource iOSSectionTitle}"/>
+
+                        <StackPanel x:Name="AdminMenuPanel">
+                            <!-- Пользователи -->
+                            <Button x:Name="MenuUsersBtn" 
+                                    Content="👥 Пользователи"
+                                    Style="{StaticResource iOSPrimaryButton}"
+                                    Margin="0,0,0,8"
+                                    Click="MenuButton_Click"
+                                    Tag="users"/>
+
+                            <!-- Товары -->
+                            <Button x:Name="MenuProductsBtn" 
+                                    Content="🛍️ Товары"
+                                    Style="{StaticResource iOSSecondaryButton}"
+                                    Margin="0,0,0,8"
+                                    Click="MenuButton_Click"
+                                    Tag="products"/>
+
+                            <!-- Заказы -->
+                            <Button x:Name="MenuOrdersBtn" 
+                                    Content="📦 Заказы"
+                                    Style="{StaticResource iOSSecondaryButton}"
+                                    Margin="0,0,0,8"
+                                    Click="MenuButton_Click"
+                                    Tag="orders"/>
+
+                            <!-- Категории -->
+                            <Button x:Name="MenuCategoriesBtn" 
+                                    Content="🏷️ Категории"
+                                    Style="{StaticResource iOSSecondaryButton}"
+                                    Margin="0,0,0,8"
+                                    Click="MenuButton_Click"
+                                    Tag="categories"/>
+
+                            <!-- Отчеты -->
+                            <Button x:Name="MenuReportsBtn" 
+                                    Content="📈 Отчеты"
+                                    Style="{StaticResource iOSSecondaryButton}"
+                                    Margin="0,0,0,8"
+                                    Click="MenuButton_Click"
+                                    Tag="reports"/>
+                        </StackPanel>
+
+                        <!-- Быстрый доступ -->
+                        <StackPanel Margin="0,20,0,0">
+                            <TextBlock Text="🚀 Быстрый доступ" Style="{StaticResource iOSSectionTitle}"/>
+
+                            <Button x:Name="QuickAddProductBtn" 
+                                    Content="🛍️ Добавить товар"
+                                    Style="{StaticResource iOSSecondaryButton}"
+                                    Margin="0,0,0,8"
+                                    Click="MenuButton_Click"
+                                    Tag="add_product"/>
+
+                            <Button x:Name="QuickStatsBtn" 
+                                    Content="📊 Быстрая статистика"
+                                    Style="{StaticResource iOSSecondaryButton}"
+                                    Margin="0,0,0,8"
+                                    Click="MenuButton_Click"
+                                    Tag="quick_stats"/>
+                        </StackPanel>
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+
+            <!-- ========== ПРАВАЯ ПАНЕЛЬ: Контент администратора ========== -->
+            <Border Grid.Column="1" Style="{StaticResource iOSCardStyle}">
+                <Grid>
+                    <!-- ===== ПОЛЬЗОВАТЕЛИ ===== -->
+                    <Border x:Name="UsersContentPanel" Visibility="Visible">
+                        <Grid>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="*"/>
+                            </Grid.RowDefinitions>
+
+                            <!-- Заголовок и поиск -->
+                            <StackPanel Grid.Row="0" Margin="0,0,0,20">
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                    </Grid.ColumnDefinitions>
+
+                                    <StackPanel Grid.Column="0">
+                                        <TextBlock Text="👥 Управление пользователями" 
+                                                   Style="{StaticResource iOSHeader}"/>
+                                        <TextBlock Text="Регистрация, редактирование и удаление пользователей" 
+                                                   Style="{StaticResource iOSSubtitle}"/>
+                                    </StackPanel>
+
+                                    <StackPanel Grid.Column="1" Orientation="Horizontal">
+                                        <Border Background="{StaticResource iOSGray5}" 
+                                                CornerRadius="10" 
+                                                Padding="12,0"
+                                                Margin="0,0,10,0"
+                                                Width="300">
+                                            <Grid>
+                                                <TextBox x:Name="UsersSearchBox" 
+                                                         Style="{StaticResource iOSTextBox}"
+                                                         Text="Поиск пользователей..."
+                                                         Foreground="{StaticResource iOSTextTertiary}"
+                                                         TextChanged="UsersSearchBox_TextChanged"
+                                                         GotFocus="UsersSearchBox_GotFocus"
+                                                         LostFocus="UsersSearchBox_LostFocus"/>
+                                                <TextBlock Text="🔍" 
+                                                           Foreground="{StaticResource Burgundy}"
+                                                           HorizontalAlignment="Right" 
+                                                           VerticalAlignment="Center" 
+                                                           Margin="0,0,12,0"/>
+                                            </Grid>
+                                        </Border>
+
+                                        <Button x:Name="RefreshUsersBtn" 
+                                                Content="🔄"
+                                                Style="{StaticResource iOSSecondaryButton}"
+                                                Width="44"
+                                                ToolTip="Обновить список"
+                                                Click="RefreshUsersBtn_Click"/>
+                                    </StackPanel>
+                                </Grid>
+                            </StackPanel>
+
+                            <!-- Список пользователей -->
+                            <DataGrid x:Name="UsersDataGrid"
+                                      Grid.Row="1"
+                                      Style="{StaticResource iOSDataGrid}"
+                                      AutoGenerateColumns="False"
+                                      SelectionChanged="UsersDataGrid_SelectionChanged">
+                                <DataGrid.Columns>
+                                    <DataGridTextColumn Header="ID" Width="60" Binding="{Binding Id}" IsReadOnly="True"/>
+                                    <DataGridTextColumn Header="Логин" Width="120" Binding="{Binding Username}"/>
+                                    <DataGridTextColumn Header="Имя" Width="150" Binding="{Binding FullName}"/>
+                                    <DataGridTextColumn Header="Email" Width="200" Binding="{Binding Email}"/>
+
+                                    <!-- Колонка роли с цветом -->
+                                    <DataGridTemplateColumn Header="Роль" Width="120">
+                                        <DataGridTemplateColumn.CellTemplate>
+                                            <DataTemplate>
+                                                <Border Background="{Binding Role, Converter={StaticResource RoleToColorConverter}}" 
+                                                        CornerRadius="10" 
+                                                        Padding="5,2,5,2">
+                                                    <TextBlock Text="{Binding Role}" 
+                                                               Foreground="White"
+                                                               FontWeight="SemiBold"
+                                                               HorizontalAlignment="Center"/>
+                                                </Border>
+                                            </DataTemplate>
+                                        </DataGridTemplateColumn.CellTemplate>
+                                    </DataGridTemplateColumn>
+
+                                    <!-- Колонка статуса -->
+                                    <DataGridTemplateColumn Header="Статус" Width="100">
+                                        <DataGridTemplateColumn.CellTemplate>
+                                            <DataTemplate>
+                                                <StackPanel Orientation="Horizontal">
+                                                    <Ellipse Width="10" Height="10" 
+                                                             Fill="{Binding IsActive, Converter={StaticResource BoolToStatusConverter}}"
+                                                             Margin="5,0,5,0"/>
+                                                    <TextBlock Text="{Binding IsActive, Converter={StaticResource BoolToStatusTextConverter}}"
+                                                               VerticalAlignment="Center"/>
+                                                </StackPanel>
+                                            </DataTemplate>
+                                        </DataGridTemplateColumn.CellTemplate>
+                                    </DataGridTemplateColumn>
+
+                                    <!-- Колонка действий -->
+                                    <DataGridTemplateColumn Header="Действия" Width="150">
+                                        <DataGridTemplateColumn.CellTemplate>
+                                            <DataTemplate>
+                                                <StackPanel Orientation="Horizontal">
+                                                    <Button Content="👑" 
+                                                            Style="{StaticResource iOSSecondaryButton}"
+                                                            Width="36" Height="36"
+                                                            Margin="2"
+                                                            Tag="{Binding Id}"
+                                                            Click="ChangeUserRole_Click"
+                                                            ToolTip="Изменить роль"/>
+                                                    <Button x:Name="ToggleStatusBtn"
+                                                            Width="36" Height="36"
+                                                            Margin="2"
+                                                            Tag="{Binding Id}"
+                                                            Click="ToggleUserStatus_Click">
+                                                        <Button.Style>
+                                                            <Style TargetType="Button" BasedOn="{StaticResource iOSSecondaryButton}">
+                                                                <Setter Property="Content" Value="🔒"/>
+                                                                <Setter Property="Background" Value="#6c757d"/>
+                                                                <Setter Property="Foreground" Value="White"/>
+                                                                <Style.Triggers>
+                                                                    <DataTrigger Binding="{Binding IsActive}" Value="False">
+                                                                        <Setter Property="Content" Value="🔓"/>
+                                                                        <Setter Property="Background" Value="#28a745"/>
+                                                                    </DataTrigger>
+                                                                </Style.Triggers>
+                                                            </Style>
+                                                        </Button.Style>
+                                                    </Button>
+                                                    <Button Content="✏️" 
+                                                            Style="{StaticResource iOSSecondaryButton}"
+                                                            Width="36" Height="36"
+                                                            Margin="2"
+                                                            Tag="{Binding Id}"
+                                                            Click="EditUserBtn_Click"
+                                                            ToolTip="Редактировать"/>
+                                                    <Button Content="🗑️" 
+                                                            Style="{StaticResource iOSDangerButton}"
+                                                            Width="36" Height="36"
+                                                            Margin="2"
+                                                            Tag="{Binding Id}"
+                                                            Click="DeleteUserBtn_Click"
+                                                            ToolTip="Удалить"/>
+                                                </StackPanel>
+                                            </DataTemplate>
+                                        </DataGridTemplateColumn.CellTemplate>
+                                    </DataGridTemplateColumn>
+                                </DataGrid.Columns>
+                            </DataGrid>
+                        </Grid>
+                    </Border>
+
+                    <!-- ===== ТОВАРЫ ===== -->
+                    <Border x:Name="ProductsContentPanel" Visibility="Collapsed">
+                        <Grid>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="*"/>
+                            </Grid.RowDefinitions>
+
+                            <!-- Заголовок и поиск -->
+                            <StackPanel Grid.Row="0" Margin="0,0,0,20">
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                    </Grid.ColumnDefinitions>
+
+                                    <StackPanel Grid.Column="0">
+                                        <TextBlock Text="🛍️ Управление товарами" 
+                                                   Style="{StaticResource iOSHeader}"/>
+                                        <TextBlock Text="Добавление, редактирование и управление товарным ассортиментом" 
+                                                   Style="{StaticResource iOSSubtitle}"/>
+                                    </StackPanel>
+
+                                    <StackPanel Grid.Column="1" Orientation="Horizontal">
+                                        <Border Background="{StaticResource iOSGray5}" 
+                                                CornerRadius="10" 
+                                                Padding="12,0"
+                                                Margin="0,0,10,0"
+                                                Width="300">
+                                            <Grid>
+                                                <TextBox x:Name="ProductsSearchBox" 
+                                                         Style="{StaticResource iOSTextBox}"
+                                                         Text="Поиск товаров..."
+                                                         Foreground="{StaticResource iOSTextTertiary}"
+                                                         TextChanged="ProductsSearchBox_TextChanged"
+                                                         GotFocus="ProductsSearchBox_GotFocus"
+                                                         LostFocus="ProductsSearchBox_LostFocus"/>
+                                                <TextBlock Text="🔍" 
+                                                           Foreground="{StaticResource Burgundy}"
+                                                           HorizontalAlignment="Right" 
+                                                           VerticalAlignment="Center" 
+                                                           Margin="0,0,12,0"/>
+                                            </Grid>
+                                        </Border>
+
+                                        <Button x:Name="RefreshProductsBtn" 
+                                                Content="🔄"
+                                                Style="{StaticResource iOSSecondaryButton}"
+                                                Width="44"
+                                                ToolTip="Обновить список"
+                                                Click="RefreshProductsBtn_Click"/>
+
+                                        <Button x:Name="AddProductBtn" 
+                                                Content="+ Добавить товар"
+                                                Style="{StaticResource iOSPrimaryButton}"
+                                                Margin="10,0,0,0"
+                                                Width="150"
+                                                Click="MenuButton_Click"
+                                                Tag="add_product"/>
+                                    </StackPanel>
+                                </Grid>
+                            </StackPanel>
+
+                            <!-- Список товаров -->
+                            <DataGrid x:Name="ProductsDataGrid"
+                                      Grid.Row="1"
+                                      Style="{StaticResource iOSDataGrid}"
+                                      AutoGenerateColumns="False">
+                                <DataGrid.Columns>
+                                    <DataGridTextColumn Header="ID" Width="60" Binding="{Binding Id}" IsReadOnly="True"/>
+                                    <DataGridTextColumn Header="Артикул" Width="100" Binding="{Binding SKU}"/>
+                                    <DataGridTextColumn Header="Название" Width="200" Binding="{Binding Name}"/>
+                                    <DataGridTextColumn Header="Категория" Width="120" Binding="{Binding Category}"/>
+                                    <DataGridTextColumn Header="Бренд" Width="120" Binding="{Binding Brand}"/>
+                                    <DataGridTextColumn Header="Цена" Width="100" Binding="{Binding Price, StringFormat={}{0:N0} ₽}"/>
+                                    <DataGridTextColumn Header="Остаток" Width="80" Binding="{Binding Stock}"/>
+                                    <DataGridTemplateColumn Header="Действия" Width="120">
+                                        <DataGridTemplateColumn.CellTemplate>
+                                            <DataTemplate>
+                                                <StackPanel Orientation="Horizontal">
+                                                    <Button Content="✏️" 
+                                                            Style="{StaticResource iOSSecondaryButton}"
+                                                            Width="36" Height="36"
+                                                            Margin="2"
+                                                            Tag="{Binding Id}"
+                                                            Click="EditProductBtn_Click"
+                                                            ToolTip="Редактировать"/>
+                                                    <Button Content="🗑️" 
+                                                            Style="{StaticResource iOSDangerButton}"
+                                                            Width="36" Height="36"
+                                                            Margin="2"
+                                                            Tag="{Binding Id}"
+                                                            Click="DeleteProductBtn_Click"
+                                                            ToolTip="Удалить"/>
+                                                </StackPanel>
+                                            </DataTemplate>
+                                        </DataGridTemplateColumn.CellTemplate>
+                                    </DataGridTemplateColumn>
+                                </DataGrid.Columns>
+                            </DataGrid>
+                        </Grid>
+                    </Border>
+
+                    <!-- ===== ЗАКАЗЫ ===== -->
+                    <Border x:Name="OrdersContentPanel" Visibility="Collapsed">
+                        <Grid>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="*"/>
+                            </Grid.RowDefinitions>
+
+                            <!-- Заголовок и фильтры -->
+                            <StackPanel Grid.Row="0" Margin="0,0,0,20">
+                                <StackPanel>
+                                    <TextBlock Text="📦 Управление заказами" 
+                                               Style="{StaticResource iOSHeader}"/>
+                                    <TextBlock Text="Просмотр и управление всеми заказами магазина" 
+                                               Style="{StaticResource iOSSubtitle}"/>
+                                </StackPanel>
+
+                                <!-- Фильтры заказов -->
+                                <Border Background="{StaticResource iOSGray5}" 
+                                        CornerRadius="10" 
+                                        Padding="16"
+                                        Margin="0,12,0,0">
+                                    <StackPanel>
+                                        <TextBlock Text="Фильтры" 
+                                                   FontWeight="Medium" 
+                                                   Margin="0,0,0,8"/>
+
+                                        <StackPanel Orientation="Horizontal">
+                                            <Button x:Name="FilterAllOrdersBtn" 
+                                                    Content="Все"
+                                                    Style="{StaticResource iOSPrimaryButton}"
+                                                    Margin="0,0,8,0"
+                                                    Click="FilterOrders_Click"
+                                                    Tag="all"/>
+                                            <Button x:Name="FilterTodayOrdersBtn" 
+                                                    Content="Сегодня"
+                                                    Style="{StaticResource iOSSecondaryButton}"
+                                                    Margin="0,0,8,0"
+                                                    Click="FilterOrders_Click"
+                                                    Tag="today"/>
+                                            <Button x:Name="FilterWeekOrdersBtn" 
+                                                    Content="Неделя"
+                                                    Style="{StaticResource iOSSecondaryButton}"
+                                                    Margin="0,0,8,0"
+                                                    Click="FilterOrders_Click"
+                                                    Tag="week"/>
+                                            <Button x:Name="FilterMonthOrdersBtn" 
+                                                    Content="Месяц"
+                                                    Style="{StaticResource iOSSecondaryButton}"
+                                                    Margin="0,0,8,0"
+                                                    Click="FilterOrders_Click"
+                                                    Tag="month"/>
+                                            <Button x:Name="FilterPendingOrdersBtn" 
+                                                    Content="В обработке"
+                                                    Style="{StaticResource iOSSecondaryButton}"
+                                                    Margin="0,0,8,0"
+                                                    Click="FilterOrders_Click"
+                                                    Tag="pending"/>
+                                        </StackPanel>
+                                    </StackPanel>
+                                </Border>
+                            </StackPanel>
+
+                            <!-- Список заказов -->
+                            <DataGrid x:Name="OrdersDataGrid"
+                                      Grid.Row="1"
+                                      Style="{StaticResource iOSDataGrid}"
+                                      AutoGenerateColumns="False">
+                                <DataGrid.Columns>
+                                    <DataGridTextColumn Header="№" Width="80" Binding="{Binding OrderNumber}"/>
+                                    <DataGridTextColumn Header="Дата" Width="120" Binding="{Binding OrderDate, StringFormat={}{0:dd.MM.yyyy HH:mm}}"/>
+                                    <DataGridTextColumn Header="Клиент" Width="150" Binding="{Binding CustomerName}"/>
+                                    <DataGridTextColumn Header="Сумма" Width="100" Binding="{Binding TotalAmount, StringFormat={}{0:N0} ₽}"/>
+                                    <DataGridTextColumn Header="Оплата" Width="100" Binding="{Binding PaymentMethod}"/>
+                                    <DataGridTextColumn Header="Статус" Width="120" Binding="{Binding Status}"/>
+                                    <DataGridTextColumn Header="Продавец" Width="120" Binding="{Binding SellerName}"/>
+                                    <DataGridTemplateColumn Header="Действия" Width="100">
+                                        <DataGridTemplateColumn.CellTemplate>
+                                            <DataTemplate>
+                                                <Button Content="👁️" 
+                                                        Style="{StaticResource iOSSecondaryButton}"
+                                                        Width="36" Height="36"
+                                                        Tag="{Binding Id}"
+                                                        Click="ViewOrderDetailsBtn_Click"
+                                                        ToolTip="Просмотреть детали"/>
+                                            </DataTemplate>
+                                        </DataGridTemplateColumn.CellTemplate>
+                                    </DataGridTemplateColumn>
+                                </DataGrid.Columns>
+                            </DataGrid>
+                        </Grid>
+                    </Border>
+
+                    <!-- ===== КАТЕГОРИИ ===== -->
+                    <Border x:Name="CategoriesContentPanel" Visibility="Collapsed">
+                        <Grid>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="*"/>
+                            </Grid.RowDefinitions>
+
+                            <!-- Заголовок -->
+                            <StackPanel Grid.Row="0" Margin="0,0,0,20">
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                    </Grid.ColumnDefinitions>
+
+                                    <StackPanel Grid.Column="0">
+                                        <TextBlock Text="🏷️ Управление категориями" 
+                                                   Style="{StaticResource iOSHeader}"/>
+                                        <TextBlock Text="Создание и редактирование категорий товаров" 
+                                                   Style="{StaticResource iOSSubtitle}"/>
+                                    </StackPanel>
+
+                                    <Button Grid.Column="1" 
+                                            x:Name="AddCategoryBtn" 
+                                            Content="+ Добавить категорию"
+                                            Style="{StaticResource iOSPrimaryButton}"
+                                            Width="180"
+                                            Click="AddCategoryBtn_Click"/>
+                                </Grid>
+                            </StackPanel>
+
+                            <!-- Список категорий -->
+                            <DataGrid x:Name="CategoriesDataGrid"
+                                      Grid.Row="1"
+                                      Style="{StaticResource iOSDataGrid}"
+                                      AutoGenerateColumns="False">
+                                <DataGrid.Columns>
+                                    <DataGridTextColumn Header="ID" Width="60" Binding="{Binding Id}" IsReadOnly="True"/>
+                                    <DataGridTextColumn Header="Название" Width="200" Binding="{Binding Name}"/>
+                                    <DataGridTextColumn Header="Описание" Width="300" Binding="{Binding Description}"/>
+                                    <DataGridTextColumn Header="Товаров" Width="80" Binding="{Binding ProductCount}"/>
+                                    <DataGridTemplateColumn Header="Действия" Width="120">
+                                        <DataGridTemplateColumn.CellTemplate>
+                                            <DataTemplate>
+                                                <StackPanel Orientation="Horizontal">
+                                                    <Button Content="✏️" 
+                                                            Style="{StaticResource iOSSecondaryButton}"
+                                                            Width="36" Height="36"
+                                                            Margin="2"
+                                                            Tag="{Binding Id}"
+                                                            Click="EditCategoryBtn_Click"
+                                                            ToolTip="Редактировать"/>
+                                                    <Button Content="🗑️" 
+                                                            Style="{StaticResource iOSDangerButton}"
+                                                            Width="36" Height="36"
+                                                            Margin="2"
+                                                            Tag="{Binding Id}"
+                                                            Click="DeleteCategoryBtn_Click"
+                                                            ToolTip="Удалить"/>
+                                                </StackPanel>
+                                            </DataTemplate>
+                                        </DataGridTemplateColumn.CellTemplate>
+                                    </DataGridTemplateColumn>
+                                </DataGrid.Columns>
+                            </DataGrid>
+                        </Grid>
+                    </Border>
+
+                    <!-- ===== ОТЧЕТЫ ===== -->
+                    <Border x:Name="ReportsContentPanel" Visibility="Collapsed">
+                        <Grid>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="*"/>
+                            </Grid.RowDefinitions>
+
+                            <!-- Заголовок -->
+                            <StackPanel Grid.Row="0" Margin="0,0,0,20">
+                                <StackPanel>
+                                    <TextBlock Text="📈 Аналитика и отчеты" 
+                           Style="{StaticResource iOSHeader}"/>
+                                    <TextBlock Text="Генерация отчетов и аналитика продаж" 
+                           Style="{StaticResource iOSSubtitle}"/>
+                                </StackPanel>
+                            </StackPanel>
+
+                            <!-- Отчеты -->
+                            <Grid Grid.Row="1">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="300"/>
+                                </Grid.ColumnDefinitions>
+
+                                <!-- Левая панель: Графики и детали -->
+                                <Border Grid.Column="0" 
+                    Style="{StaticResource iOSCardStyle}" 
+                    Margin="0,0,8,0">
+                                    <Grid>
+                                        <Grid.RowDefinitions>
+                                            <RowDefinition Height="Auto"/>
+                                            <RowDefinition Height="*"/>
+                                        </Grid.RowDefinitions>
+
+                                        <!-- Диаграмма продаж по категориям -->
+                                        <Border Grid.Row="0" 
+                            Style="{StaticResource iOSCardStyle}" 
+                            Margin="0,0,0,12">
+                                            <StackPanel>
+                                                <TextBlock Text="📊 Диаграмма продаж по категориям" 
+                                       Style="{StaticResource iOSSectionTitle}"/>
+                                                <Border x:Name="SalesChartContainer" 
+                                    Height="300" 
+                                    Background="{StaticResource iOSGray5}"
+                                    CornerRadius="10"
+                                    Padding="20">
+                                                    <Grid>
+                                                        <!-- Здесь будет рисоваться диаграмма -->
+                                                        <Canvas x:Name="SalesChartCanvas"/>
+                                                        <TextBlock x:Name="ChartPlaceholder" 
+                                               Text="Загрузка диаграммы..."
+                                               HorizontalAlignment="Center"
+                                               VerticalAlignment="Center"
+                                               Foreground="{StaticResource iOSTextSecondary}"/>
+                                                    </Grid>
+                                                </Border>
+                                            </StackPanel>
+                                        </Border>
+
+                                        <!-- Детали продаж -->
+                                        <Border Grid.Row="1" 
+                            Style="{StaticResource iOSCardStyle}">
+                                            <StackPanel>
+                                                <TextBlock Text="📋 Детали продаж" 
+                                       Style="{StaticResource iOSSectionTitle}"/>
+                                                <DataGrid x:Name="SalesDetailsGrid"
+                                      Style="{StaticResource iOSDataGrid}"
+                                      AutoGenerateColumns="False"
+                                      Height="300">
+                                                    <DataGrid.Columns>
+                                                        <DataGridTextColumn Header="Товар" Width="200" Binding="{Binding ProductName}"/>
+                                                        <DataGridTextColumn Header="Категория" Width="120" Binding="{Binding Category}"/>
+                                                        <DataGridTextColumn Header="Продано шт." Width="100" Binding="{Binding QuantitySold}"/>
+                                                        <DataGridTextColumn Header="Выручка" Width="100" Binding="{Binding Revenue, StringFormat={}{0:N0} ₽}"/>
+                                                        <DataGridTextColumn Header="Дата" Width="120" Binding="{Binding SaleDate, StringFormat={}{0:dd.MM.yyyy}}"/>
+                                                    </DataGrid.Columns>
+                                                </DataGrid>
+                                            </StackPanel>
+                                        </Border>
+                                    </Grid>
+                                </Border>
+
+                                <!-- Правая панель: Ключевые показатели -->
+                                <Border Grid.Column="1" 
+                    Style="{StaticResource iOSCardStyle}" 
+                    Margin="8,0,0,0">
+                                    <StackPanel>
+                                        <TextBlock Text="📈 Ключевые показатели" 
+                               Style="{StaticResource iOSSectionTitle}"/>
+
+                                        <!-- Статистика -->
+                                        <StackPanel Margin="0,0,0,16">
+                                            <Border Background="{StaticResource iOSGray5}" 
+                                CornerRadius="10" 
+                                Padding="12" 
+                                Margin="0,0,0,8">
+                                                <StackPanel>
+                                                    <TextBlock Text="Общая выручка" 
+                                           FontSize="13"
+                                           Foreground="{StaticResource iOSTextSecondary}"/>
+                                                    <TextBlock x:Name="TotalRevenueText" 
+                                           Text="0 ₽" 
+                                           FontSize="20"
+                                           FontWeight="Bold"/>
+                                                </StackPanel>
+                                            </Border>
+
+                                            <Border Background="{StaticResource iOSGray5}" 
+                                CornerRadius="10" 
+                                Padding="12" 
+                                Margin="0,0,0,8">
+                                                <StackPanel>
+                                                    <TextBlock Text="Количество заказов" 
+                                           FontSize="13"
+                                           Foreground="{StaticResource iOSTextSecondary}"/>
+                                                    <TextBlock x:Name="TotalOrdersText" 
+                                           Text="0" 
+                                           FontSize="20"
+                                           FontWeight="Bold"/>
+                                                </StackPanel>
+                                            </Border>
+
+                                            <Border Background="{StaticResource iOSGray5}" 
+                                CornerRadius="10" 
+                                Padding="12" 
+                                Margin="0,0,0,8">
+                                                <StackPanel>
+                                                    <TextBlock Text="Средний чек" 
+                                           FontSize="13"
+                                           Foreground="{StaticResource iOSTextSecondary}"/>
+                                                    <TextBlock x:Name="AverageOrderText" 
+                                           Text="0 ₽" 
+                                           FontSize="20"
+                                           FontWeight="Bold"/>
+                                                </StackPanel>
+                                            </Border>
+
+                                            <Border Background="{StaticResource iOSGray5}" 
+                                CornerRadius="10" 
+                                Padding="12" 
+                                Margin="0,0,0,8">
+                                                <StackPanel>
+                                                    <TextBlock Text="Товаров на складе" 
+                                           FontSize="13"
+                                           Foreground="{StaticResource iOSTextSecondary}"/>
+                                                    <TextBlock x:Name="TotalProductsText" 
+                                           Text="0" 
+                                           FontSize="20"
+                                           FontWeight="Bold"/>
+                                                </StackPanel>
+                                            </Border>
+                                        </StackPanel>
+
+                                        <!-- Топ товаров -->
+                                        <Border Background="{StaticResource iOSGray5}" 
+                            CornerRadius="10" 
+                            Padding="16"
+                            Margin="0,20,0,0">
+                                            <StackPanel>
+                                                <TextBlock Text="🔥 Топ 5 товаров" 
+                                       FontWeight="Medium" 
+                                       Margin="0,0,0,8"/>
+                                                <ListBox x:Name="TopProductsList" 
+                                     Background="Transparent"
+                                     BorderThickness="0"
+                                     MaxHeight="250">
+                                                    <ListBox.ItemTemplate>
+                                                        <DataTemplate>
+                                                            <Border Style="{StaticResource iOSItemCard}" 
+                                                Margin="0,0,0,4">
+                                                                <StackPanel>
+                                                                    <TextBlock Text="{Binding Name}" 
+                                                           FontWeight="SemiBold"/>
+                                                                    <StackPanel Orientation="Horizontal">
+                                                                        <TextBlock Text="{Binding QuantitySold}" 
+                                                               Foreground="{StaticResource Burgundy}"
+                                                               FontWeight="Medium"/>
+                                                                        <TextBlock Text=" шт. проданно" 
+                                                               Margin="4,0,0,0"
+                                                               Foreground="{StaticResource iOSTextSecondary}"/>
+                                                                    </StackPanel>
+                                                                    <TextBlock Text="{Binding Revenue, StringFormat={}{0:N0} ₽}" 
+                                                           FontSize="12"
+                                                           Foreground="{StaticResource iOSTextSecondary}"/>
+                                                                </StackPanel>
+                                                            </Border>
+                                                        </DataTemplate>
+                                                    </ListBox.ItemTemplate>
+                                                </ListBox>
+                                            </StackPanel>
+                                        </Border>
+
+                                        <!-- Периоды отчетов -->
+                                        <Border Background="{StaticResource iOSGray5}" 
+                            CornerRadius="10" 
+                            Padding="16"
+                            Margin="0,20,0,0">
+                                            <StackPanel>
+                                                <TextBlock Text="📅 Период отчета" 
+                                       FontWeight="Medium" 
+                                       Margin="0,0,0,8"/>
+
+                                                <ComboBox x:Name="ReportPeriodComboBox"
+                                      Height="44"
+                                      FontSize="16"
+                                      Margin="0,0,0,8">
+                                                    <ComboBoxItem Content="Сегодня" Tag="today"/>
+                                                    <ComboBoxItem Content="Неделя" Tag="week"/>
+                                                    <ComboBoxItem Content="Месяц" Tag="month"/>
+                                                    <ComboBoxItem Content="Все время" Tag="all" IsSelected="True"/>
+                                                </ComboBox>
+
+                                                <Button x:Name="GenerateReportBtn" 
+                                    Content="🔄 Обновить отчет"
+                                    Style="{StaticResource iOSPrimaryButton}"
+                                    Height="44"
+                                    Click="GenerateReportBtn_Click"/>
+                                            </StackPanel>
+                                        </Border>
+                                    </StackPanel>
+                                </Border>
+                            </Grid>
+                        </Grid>
+                    </Border>
+                </Grid>
+            </Border>
+        </Grid>
+    </Grid>
+</Window>
